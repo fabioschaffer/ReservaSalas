@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Reserva {
@@ -11,14 +13,10 @@ public class Reserva {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private int capacidade;
 
-    public Reserva() {
-    }
-
-    public Reserva(int capacidade) {
-        setCapacidade(capacidade);
-    }
+    @ManyToOne
+    @JoinColumn(name = "sala_id")
+    private Sala sala;
 
     public Long getId() {
         return id;
@@ -28,11 +26,11 @@ public class Reserva {
         this.id = id;
     }
 
-    public int getCapacidade() {
-        return capacidade;
+    public Sala getSala() {
+        return sala;
     }
 
-    public void setCapacidade(int capacidade) {
-        this.capacidade = capacidade;
+    public void setSala(Sala sala) {
+        this.sala = sala;
     }
 }

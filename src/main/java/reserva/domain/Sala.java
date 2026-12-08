@@ -4,6 +4,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Sala {
@@ -12,6 +16,9 @@ public class Sala {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
+
+    @OneToMany(mappedBy = "sala")
+    private List<Reserva> reservas = new ArrayList<>();
 
     public Sala() {
     }
@@ -34,5 +41,9 @@ public class Sala {
 
     public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public List<Reserva> getReservas() {
+        return reservas;
     }
 }
