@@ -1,13 +1,13 @@
-package ReservaSalas.ReservaSalas;
+package reserva;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ReservaSalasApplication {
+public class ReservaApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ReservaSalasApplication.class, args);
+		SpringApplication.run(ReservaApplication.class, args);
 	}
 
 }

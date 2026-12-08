@@ -1,4 +1,4 @@
-package ReservaSalas.ReservaSalas;
+package reserva.ReservaSalas;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
