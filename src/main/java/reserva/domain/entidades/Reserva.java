@@ -1,11 +1,14 @@
 package reserva.domain.entidades;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import reserva.domain.enums.StatusReserva;
 
 import java.time.LocalDate;
 
@@ -19,6 +22,9 @@ public class Reserva {
     private LocalDate dataInicio;
 
     private LocalDate dataFim;
+
+    @Enumerated(EnumType.STRING)
+    private StatusReserva status;
 
     @ManyToOne
     @JoinColumn(name = "sala_id")
@@ -66,6 +72,14 @@ public class Reserva {
 
     public void setDataFim(LocalDate dataFim) {
         this.dataFim = dataFim;
+    }
+
+    public StatusReserva getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusReserva status) {
+        this.status = status;
     }
 
 }
