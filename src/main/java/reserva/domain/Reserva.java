@@ -18,6 +18,10 @@ public class Reserva {
     @JoinColumn(name = "sala_id")
     private Sala sala;
 
+    @ManyToOne
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuario;
+
     public Long getId() {
         return id;
     }
@@ -32,5 +36,13 @@ public class Reserva {
 
     public void setSala(Sala sala) {
         this.sala = sala;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 }
