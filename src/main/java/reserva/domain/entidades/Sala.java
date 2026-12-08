@@ -1,10 +1,13 @@
 package reserva.domain.entidades;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import reserva.domain.enums.StatusSala;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +19,9 @@ public class Sala {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
+
+    @Enumerated(EnumType.STRING)
+    private StatusSala status;
 
     @OneToMany(mappedBy = "sala")
     private List<Reserva> reservas = new ArrayList<>();
@@ -41,6 +47,14 @@ public class Sala {
 
     public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public StatusSala getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusSala status) {
+        this.status = status;
     }
 
     public List<Reserva> getReservas() {
