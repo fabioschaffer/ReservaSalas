@@ -31,6 +31,7 @@ public class Sala {
 
     public Sala(String nome) {
         setNome(nome);
+        status = StatusSala.ATIVA;
     }
 
     public Long getId() {
