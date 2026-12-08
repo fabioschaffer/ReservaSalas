@@ -1,4 +1,4 @@
-package reserva.domain;
+package reserva.domain.entidades;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
