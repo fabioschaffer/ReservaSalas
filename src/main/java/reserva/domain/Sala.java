@@ -13,6 +13,13 @@ public class Sala {
     private Long id;
     private String nome;
 
+    public Sala() {
+    }
+
+    public Sala(String nome) {
+        setNome(nome);
+    }
+
     public Long getId() {
         return id;
     }
